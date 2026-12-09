@@ -205,3 +205,4 @@ details p{margin-bottom:20px;color:rgba(242,237,227,.84)}
 .tx-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .tx-photo{margin:0}.tx-photo img{width:100%;height:auto;display:block}
 @media (max-width:820px){.tx-photos{grid-template-columns:1fr}}
+.fit-model{font-size:15px;color:var(--ivory);margin:4px 0 8px}

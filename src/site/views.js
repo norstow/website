@@ -108,7 +108,8 @@ const productPage = (p) => {
         ${p.chart ? `<details><summary class="label">Size chart</summary>
           <div class="units" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">cm</button></div>
           <div class="chart-box">${sizeTable(p.chart, 'in')}</div>
-          <p class="small">Garment measurements, laid flat. Body length is measured at the back from the high point of the shoulder.</p></details>` : ''}
+          ${p.model ? `<p class="fit-model">Model is ${esc(p.model.height)}, ${esc(p.model.weight)}, wearing ${esc(p.model.size)}.</p>` : ''}
+          <p class="small">Garment measurements, laid flat. Body length: from the high point of the shoulder to the hem, at the back. Chest: straight across, 1 inch below the armholes.</p></details>` : ''}
         ${policyBlock(p)}
       </div>
     </aside>

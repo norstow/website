@@ -10,8 +10,9 @@ export const SITE = {
   umamiId: '82e580af-fd0d-40fa-8bcd-09f23781c871', // Umami website ID (public; it's in every page). null turns analytics off.
 };
 
-// Garment measurements in inches, from the blank manufacturer's published chart (checked 2026-12-05).
-// The blank is never named on the site.
+// Garment measurements in inches, from the blank manufacturer's spec sheet (checked again 2026-12-09: exact match).
+// Body length at the back from the high point of the shoulder; chest straight across, 1 inch below the armhole.
+// The cut is unchanged from the blank. The blank is never named on the site.
 export const TEE_CHART = [['S', 27.75, 19.75], ['M', 28.75, 20.75], ['L', 29.75, 22.75], ['XL', 30.75, 24.75], ['2XL', 31.75, 26.75]];
 
 // Product status:
@@ -31,6 +32,9 @@ export const PRODUCTS = {
     shippingTime: null, // e.g. 'Ships in 3–5 business days.' Shown under Shipping and returns once set.
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     chart: TEE_CHART,
+    // Fit model, shown with the size chart once set. Only real numbers from the actual shoot.
+    // e.g. { height: `6'0"`, weight: '175 lb', size: 'M' }
+    model: null,
     render: 'tee', // the backlit studio image used until real photographs exist
     alt: 'Norstow heavyweight tee in washed black, white norstow wordmark across the chest',
     description: 'Understated by design. The Norstow tee features a washed-black finish, signature white branding and a custom printed interior neck tag with size identification. A clean silhouette built to speak for itself.',
