@@ -1,0 +1,77 @@
+/*
+VOICE   say less: anonymous, unapologetic, understated. Short lines, no explanations, nothing to prove
+IDEA    luxury in the product, rebellion in the presentation, mystery in the identity
+PICTURE the washed-black tee lit from behind on a black set; campaign film (gritty, analog, red/blue light) only in photos and video
+COLOUR  Washed Black #1F1E1C ground, Charcoal #2A2927 panels, Off-White #F2EDE3 type, Concrete #8E8C87 secondary, Muted Metal #A9A8A3 details.
+        Red and blue live in campaign footage only, never as site accents
+TYPE    Instrument Sans condensed caps for statements (SAY LESS.), Instrument Sans 500 small caps for nav and labels,
+        Instrument Serif for product names and prose, Inter for body and specs
+*/
+@import '@fontsource-variable/instrument-sans/wdth.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+
+:root{color-scheme:dark;
+  --black:#1F1E1C;--deep:#151413;--char:#2A2927;--ivory:#F2EDE3;--concrete:#8E8C87;--metal:#A9A8A3;--graphite:#6B665E;
+  --ink:var(--ivory);--muted:rgba(242,237,227,.62);--line:rgba(242,237,227,.14);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--label:'Instrument Sans Variable','Instrument Sans',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font:15px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* film grain: a real element BELOW the header. iOS Safari colours the strip behind the status bar from the
+   opaque fixed element just under the top edge; grain over the header (or a pseudo-element) hides the header from it */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-0.01em;line-height:.98}
+.label{font:500 11.5px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase}
+/* statements: the brand's own sans, condensed and heavy, in caps */
+.display{font-family:var(--label);font-weight:680;font-stretch:75%;text-transform:uppercase;letter-spacing:-0.01em;line-height:.84}
+.muted{color:var(--muted)}
+.small{font-size:13px;line-height:1.55;color:var(--muted)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ivory);color:var(--black);padding:10px 14px;z-index:60}
+.skip:focus{left:8px}
+:focus-visible{outline:1px solid var(--ivory);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* header: wordmark centred, small-caps navigation either side */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px max(4vw,18px);
+  transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+/* solid, not see-through: iOS Safari extends this colour up behind the status bar */
+.top.solid{background:var(--deep);border-color:var(--line)}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}.top nav.r{justify-content:flex-end}
+.top nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;opacity:.78;transition:opacity .2s}
+.top nav a:hover,.top nav a[aria-current]{opacity:1}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.brand{display:flex;padding:10px 6px}.brand img{width:118px;height:auto}
+
+/* buttons, seal, metal tab */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid var(--ivory);
+  background:var(--ivory);color:var(--black);text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ivory)}
+.btn.ghost{background:transparent;color:var(--ivory)}.btn.ghost:hover{background:var(--ivory);color:var(--black)}
+.btn[disabled]{background:transparent;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.seal{display:inline-flex;align-items:center;padding:6px 11px;background:var(--char);color:var(--ivory);white-space:nowrap}
+
+/* footer: email list, contact, links */
+.foot{background:var(--deep);border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(4vw,18px) 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.foot-head{font-size:clamp(36px,3.4vw,50px);margin-bottom:12px}
+.foot-sub{font-size:15px;line-height:1.5;color:rgba(242,237,227,.86);margin-bottom:22px;max-width:38ch}
+.foot-list{max-width:560px}
+.foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:24px clamp(32px,6vw,96px);justify-content:end}
+.foot-links div{display:flex;flex-direction:column;align-items:flex-start}
+.foot-links .label{margin-bottom:8px}
+.foot-links a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px;opacity:.82}
+.foot-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid var(--line)}
+.foot-tag{font-size:clamp(22px,2.2vw,32px);line-height:1}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr}.foot-links{justify-content:start}}
+@media (max-width:640px){.top{grid-template-columns:auto 1fr auto;gap:4px}.brand{order:-1}.brand img{width:96px}.top nav.l{justify-content:flex-end}.top nav .opt{display:none}.top nav a{padding:0 8px}}
