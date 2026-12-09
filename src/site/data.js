@@ -28,6 +28,7 @@ export const PRODUCTS = {
     currency: 'USD',
     status: 'upcoming',
     buyUrl: null,
+    shippingTime: null, // e.g. 'Ships in 3–5 business days.' Shown under Shipping and returns once set.
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     chart: TEE_CHART,
     render: 'tee', // the backlit studio image used until real photographs exist
@@ -86,9 +87,13 @@ export const DROPS = [
 export const TRANSMISSIONS = [];
 
 // Shown on product pages once written. Never fill these with guesses.
+// Decided Dec 9, 2026: US only (all 50 states), shipping charged, free over $75 (rates come from Shopify at
+// checkout), no returns. Shipping time goes on each product (shippingTime) once decided.
 export const SHOP_INFO = {
-  shipping: null, // e.g. 'Ships from the USA in 3–5 business days. $X flat in the US.'
-  returns: null,  // e.g. 'Returns within N days of delivery, unworn, tags in.'
+  shipping: 'Ships within the US, all 50 states. Free shipping on orders over $75. Under $75, shipping is calculated at checkout. Shipping time is stated on each product page.',
+  returns: 'No returns. Check the size chart before you order.',
+  shipsTo: ['US'],
+  returnsAccepted: false,
 };
 
 // Homepage campaign film. Until real footage exists both cuts stay null and the backlit tee shows instead.

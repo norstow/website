@@ -79,8 +79,8 @@ const buyBlock = (p) => {
   const line = p.status === 'sold-out' ? 'Sold out. Get an email if it comes back.' : `Get an email when ${d ? dropLabel(d) : 'it'} opens.`;
   return `<div class="notify"><p class="notify-line">${line}</p>${signup(p.slug, { sizes: p.sizes })}</div>`;
 };
-const policyBlock = () => (SHOP_INFO.shipping || SHOP_INFO.returns
-  ? `<details><summary class="label">Shipping and returns</summary>${SHOP_INFO.shipping ? `<p>${esc(SHOP_INFO.shipping)}</p>` : ''}${SHOP_INFO.returns ? `<p>${esc(SHOP_INFO.returns)}</p>` : ''}</details>` : '');
+const policyBlock = (p) => (SHOP_INFO.shipping || SHOP_INFO.returns
+  ? `<details><summary class="label">Shipping and returns</summary>${p.shippingTime ? `<p><strong>${esc(p.shippingTime)}</strong></p>` : ''}${SHOP_INFO.shipping ? `<p>${esc(SHOP_INFO.shipping)}</p>` : ''}${SHOP_INFO.returns ? `<p>${esc(SHOP_INFO.returns)}</p>` : ''}</details>` : '');
 
 const productPage = (p) => {
   if (p.status === 'unrevealed') return `<section class="pdp"><div class="wrap pdp-grid">
@@ -109,7 +109,7 @@ const productPage = (p) => {
           <div class="units" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">cm</button></div>
           <div class="chart-box">${sizeTable(p.chart, 'in')}</div>
           <p class="small">Garment measurements, laid flat. Body length is measured at the back from the high point of the shoulder.</p></details>` : ''}
-        ${policyBlock()}
+        ${policyBlock(p)}
       </div>
     </aside>
   </div></section>`;
@@ -285,6 +285,7 @@ export function meta({ view, param, path }) {
     '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: p.currency, url: abs(`/${p.slug}`),
     // not on sale yet reads as OutOfStock; it switches to InStock the day the status is 'available'
     availability: `https://schema.org/${p.status === 'available' ? 'InStock' : p.status === 'sold-out' ? 'SoldOut' : 'OutOfStock'}`,
+    ...(SHOP_INFO.returnsAccepted === false ? { hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: SHOP_INFO.shipsTo[0], returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' } } : {}),
   });
   const M = {
     home: { title: 'NORSTOW — SAY LESS.', description: 'Norstow is an independent clothing label built around anonymity, individuality and understated design. No face. No noise. Say less.',
