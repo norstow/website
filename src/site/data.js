@@ -7,7 +7,7 @@ export const SITE = {
   contact: 'wearnorstow@gmail.com', // move to contact@norstow.com once mail to it is confirmed arriving
   instagram: 'https://www.instagram.com/wearnorstow/',
   instagramHandle: '@wearnorstow',
-  umamiId: null, // Umami website ID. Analytics stay off while this is null.
+  umamiId: '82e580af-fd0d-40fa-8bcd-09f23781c871', // Umami website ID (public; it's in every page). null turns analytics off.
 };
 
 // Garment measurements in inches, from the blank manufacturer's published chart (checked 2026-12-05).
