@@ -4,7 +4,7 @@
 
 export const SITE = {
   url: 'https://norstow.com',
-  contact: 'wearnorstow@gmail.com', // move to contact@norstow.com once mail to it is confirmed arriving
+  contact: 'contact@norstow.com', // forwards to the wearnorstow Gmail (Namecheap email forwarding)
   instagram: 'https://www.instagram.com/wearnorstow/',
   instagramHandle: '@wearnorstow',
   umamiId: '82e580af-fd0d-40fa-8bcd-09f23781c871', // Umami website ID (public; it's in every page). null turns analytics off.
