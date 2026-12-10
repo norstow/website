@@ -57,3 +57,14 @@ The hero shows the backlit tee until campaign footage exists. To switch to film:
 3. Point ads at `https://norstow.com/?cut=clean`. Those visitors see the clean cut for the rest of their visit. If no clean cut is set, they see the still image, never the original.
 
 The film is muted, loops, pauses off-screen, has a Pause button, and does not autoplay for visitors who ask for reduced motion or data saving (they see the poster and a Play button). If the file fails to load, the poster stays and the rest of the page works as normal.
+
+## Signup emails (Kit)
+
+`email/kit-template-dark.html` is the source of Kit's "Norstow dark" email template, used by every signup confirmation. To change it, edit the file, push, then paste it into Kit (Settings, Email templates, Norstow dark) and save.
+
+Rules for this file, learned the hard way:
+
+- **No CSS comments.** Kit runs the template through a CSS inliner that garbles comments and can break the rules after them.
+- **Rules that match no element must sit inside `@media screen { }`.** The inliner deletes them otherwise. That includes the Gmail dark-mode rules (`u + .body …`) and the Apple Mail link rule.
+- **Gmail's iPhone app inverts every colour in dark mode.** Backgrounds are therefore also drawn as `linear-gradient(colour, colour)`, which Gmail leaves alone, and text sits inside the `gmail-blend-screen` / `gmail-blend-difference` wrappers, which turn inverted text back. Images inside those wrappers need transparent backgrounds.
+- Email apps can't load the site's fonts, so the display type (wordmark, headline, sign-off) is images in `public/email/`. Their alt text is styled to read well when images are blocked.

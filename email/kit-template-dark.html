@@ -21,9 +21,6 @@
   .message-content ul, .message-content ol { margin: 0 0 18px; padding-left: 20px; }
   .footer a { color: #C9C0B1; }
   .footer .addr { color: #8E8C87 !important; text-decoration: none !important; }
-  /* Gmail app dark mode inverts every colour, even on dark emails. Backgrounds drawn as
-     gradients are left alone, and these two blend layers turn inverted text back.
-     Kept inside @media so Kit's CSS inliner doesn't drop them. */
   @media screen {
     u + .body .gmail-blend-screen { background: #000; mix-blend-mode: screen; }
     u + .body .gmail-blend-difference { background: #000; mix-blend-mode: difference; }
@@ -35,7 +32,6 @@
 </style>
 <style>
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
-  /* Stop Apple Mail turning the mailing address into a blue link */
   @media screen {
     a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
   }
