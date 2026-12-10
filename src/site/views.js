@@ -225,7 +225,7 @@ const VIEWS = {
 
   confirmed: () => `<section class="about"><div class="wrap prose-page">
     <h1 class="display">You're in.</h1>
-    <p class="lead serif">First access to new drops, releases and transmissions. We'll write when there's something to say.</p>
+    <p class="lead serif">First access to new drops and transmissions. We'll write when there's something to say.</p>
     <p style="margin-top:28px"><a class="btn ghost label" href="/shop">Shop ${dropLabel(currentDrop())}</a></p>
   </div></section>`,
 
@@ -302,7 +302,7 @@ export function meta({ view, param, path }) {
     hoodie: { title: 'Hoodie — Norstow', description: `The Norstow hoodie. ${dropLabel(dropOf('hoodie'))}. Not yet. Be the first to see it.`, jsonld: crumbs('Hoodie', '/hoodie') },
     about: { title: 'About — Norstow', description: 'Norstow exists without a face. The clothing speaks for itself. Say less.' },
     privacy: { title: 'Privacy — Norstow', description: 'What Norstow keeps when you join the email list, and how to remove it.' },
-    confirmed: { title: "You're in — Norstow", description: 'You are on the Norstow list. First access to new drops, releases and transmissions.', noindex: true },
+    confirmed: { title: "You're in — Norstow", description: 'You are on the Norstow list. First access to new drops and transmissions.', noindex: true },
     notfound: { title: '404 — Remain unknown. Norstow', description: "You're somewhere you weren't meant to be.", noindex: true },
     transmissions: { title: 'Transmissions — Norstow', description: 'Transmissions from Norstow. Films, photographs and drop announcements.' },
   };
