@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="x-apple-disable-message-reformatting">
 <title>Norstow</title>
 <style>
   body { margin: 0; padding: 0; background: #1F1E1C; -webkit-text-size-adjust: 100%; }
@@ -18,12 +20,16 @@
   .message-content img { max-width: 100%; height: auto; }
   .message-content ul, .message-content ol { margin: 0 0 18px; padding-left: 20px; }
   .footer a { color: #C9C0B1; }
+  .footer .addr, .footer .addr a { color: #8E8C87 !important; text-decoration: none !important; }
+  /* Stop Apple Mail and Gmail turning the mailing address into a blue link */
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+  u + #body a { color: inherit; text-decoration: none; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; }
   @media only screen and (max-width: 600px) {
     .pad { padding-left: 24px !important; padding-right: 24px !important; }
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background:#1F1E1C;">
+<body id="body" style="margin:0;padding:0;background:#1F1E1C;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1F1E1C" style="background:#1F1E1C;">
   <tr>
     <td align="center" style="padding:0;">
@@ -44,13 +50,18 @@
           </td>
         </tr>
         <tr>
+          <td class="pad" style="padding:26px 36px 0;">
+            <img src="https://norstow.com/email/signoff-no-face-no-noise.png" width="288" height="28" alt="Norstow &mdash; No face. No noise." style="display:block;border:0;outline:none;width:288px;height:28px;color:#8E8C87;font-family:Helvetica,Arial,sans-serif;font-size:12px;">
+          </td>
+        </tr>
+        <tr>
           <td class="pad footer" style="padding:34px 36px 52px;font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.8;color:#9A9388;">
             <div style="height:1px;line-height:1px;font-size:0;background:#3A3834;margin:0 0 22px;">&nbsp;</div>
             <a href="{{ unsubscribe_url }}" style="color:#C9C0B1;text-decoration:underline;text-transform:uppercase;letter-spacing:0.14em;font-size:10px;">Unsubscribe</a>
             <span style="color:#6B665E;">&nbsp;&nbsp;/&nbsp;&nbsp;</span>
             <a href="{{ subscriber_preferences_url }}" style="color:#C9C0B1;text-decoration:underline;text-transform:uppercase;letter-spacing:0.14em;font-size:10px;">Update profile</a>
             <br>
-            {{ address }}
+            <a href="https://norstow.com/" class="addr" style="color:#8E8C87;text-decoration:none;cursor:default;">{{ address }}</a>
           </td>
         </tr>
       </table>
