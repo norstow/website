@@ -13,7 +13,7 @@ export const SITE = {
 // Garment measurements in inches, from the blank manufacturer's spec sheet (checked again 2026-12-09: exact match).
 // Body length at the back from the high point of the shoulder; chest straight across, 1 inch below the armhole.
 // The cut is unchanged from the blank. The blank is never named on the site.
-export const TEE_CHART = [['S', 27.75, 19.75], ['M', 28.75, 20.75], ['L', 29.75, 22.75], ['XL', 30.75, 24.75], ['2XL', 31.75, 26.75]];
+export const TEE_CHART = [['XS', 26.75, 18.75], ['S', 27.75, 19.75], ['M', 28.75, 20.75], ['L', 29.75, 22.75], ['XL', 30.75, 24.75], ['2XL', 31.75, 26.75]];
 
 // Product status:
 //   'upcoming'   not on sale yet; the page collects emails
@@ -30,7 +30,7 @@ export const PRODUCTS = {
     status: 'upcoming',
     buyUrl: null,
     shippingTime: null, // e.g. 'Ships in 3–5 business days.' Shown under Shipping and returns once set.
-    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'],
     chart: TEE_CHART,
     // Fit model, shown with the size chart once set. Only real numbers from the actual shoot.
     // e.g. { height: `6'0"`, weight: '175 lb', size: 'M' }

@@ -60,7 +60,7 @@
 .meta .price{font:400 30px/1 var(--serif)}
 .sizes{border:0;margin:0;padding:0;display:grid;gap:10px}
 .sizes legend{padding:0;margin-bottom:10px}
-.size-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.size-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .size{min-height:48px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 13px/1 var(--label);letter-spacing:.08em;cursor:not-allowed;
   background-image:linear-gradient(to top right,transparent calc(50% - .5px),rgba(242,237,227,.22) 50%,transparent calc(50% + .5px))}
 .btn.wide{width:100%}
