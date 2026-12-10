@@ -22,11 +22,13 @@
   .footer a { color: #C9C0B1; }
   .footer .addr { color: #8E8C87 !important; text-decoration: none !important; }
   /* Gmail app dark mode inverts every colour, even on dark emails. Backgrounds drawn as
-     gradients are left alone, and these two blend layers turn inverted text back. */
-  u + .body .gmail-blend-screen { background: #000; mix-blend-mode: screen; }
-  u + .body .gmail-blend-difference { background: #000; mix-blend-mode: difference; }
-  u + .body .gmail-blend-difference img { mix-blend-mode: difference; }
-  u + .body a { text-decoration: none; }
+     gradients are left alone, and these two blend layers turn inverted text back.
+     Kept inside @media so Kit's CSS inliner doesn't drop them. */
+  @media screen {
+    u + .body .gmail-blend-screen { background: #000; mix-blend-mode: screen; }
+    u + .body .gmail-blend-difference { background: #000; mix-blend-mode: difference; }
+    u + .body .gmail-blend-difference img { mix-blend-mode: difference; }
+  }
   @media only screen and (max-width: 600px) {
     .pad { padding-left: 24px !important; padding-right: 24px !important; }
   }
@@ -34,7 +36,9 @@
 <style>
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
   /* Stop Apple Mail turning the mailing address into a blue link */
-  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+  @media screen {
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+  }
 </style>
 </head>
 <body class="body" id="body" style="margin:0;padding:0;background-color:#1F1E1C;background-image:linear-gradient(#1F1E1C,#1F1E1C);">
