@@ -93,9 +93,13 @@ export const TRANSMISSIONS = [];
 // Shown on product pages once written. Never fill these with guesses.
 // Decided Dec 9, 2026: US only (all 50 states), shipping charged, free over $75 (rates come from Shopify at
 // checkout), no returns. Shipping time goes on each product (shippingTime) once decided.
+// Decided Dec 10: damaged or stolen parcels go through the carrier's standard insurance; missing items go to
+// the contact email (`missing` is followed by a link to SITE.contact).
 export const SHOP_INFO = {
   shipping: 'Ships within the US, all 50 states. Free shipping on orders over $75. Under $75, shipping is calculated at checkout. Shipping time is stated on each product page.',
   returns: 'No returns. Check the size chart before you order.',
+  damaged: 'Damaged or stolen in transit? Orders ship with the carrier’s standard USPS or UPS insurance. File a claim with the carrier.',
+  missing: 'Something missing from your order? Email',
   shipsTo: ['US'],
   returnsAccepted: false,
 };

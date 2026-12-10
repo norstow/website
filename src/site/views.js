@@ -80,7 +80,7 @@ const buyBlock = (p) => {
   return `<div class="notify"><p class="notify-line">${line}</p>${signup(p.slug, { sizes: p.sizes })}</div>`;
 };
 const policyBlock = (p) => (SHOP_INFO.shipping || SHOP_INFO.returns
-  ? `<details><summary class="label">Shipping and returns</summary>${p.shippingTime ? `<p><strong>${esc(p.shippingTime)}</strong></p>` : ''}${SHOP_INFO.shipping ? `<p>${esc(SHOP_INFO.shipping)}</p>` : ''}${SHOP_INFO.returns ? `<p>${esc(SHOP_INFO.returns)}</p>` : ''}</details>` : '');
+  ? `<details><summary class="label">Shipping and returns</summary>${p.shippingTime ? `<p><strong>${esc(p.shippingTime)}</strong></p>` : ''}${SHOP_INFO.shipping ? `<p>${esc(SHOP_INFO.shipping)}</p>` : ''}${SHOP_INFO.returns ? `<p>${esc(SHOP_INFO.returns)}</p>` : ''}${SHOP_INFO.damaged ? `<p>${esc(SHOP_INFO.damaged)}</p>` : ''}${SHOP_INFO.missing ? `<p>${esc(SHOP_INFO.missing)} <a href="mailto:${esc(SITE.contact)}">${esc(SITE.contact)}</a>.</p>` : ''}</details>` : '');
 
 const productPage = (p) => {
   if (p.status === 'unrevealed') return `<section class="pdp"><div class="wrap pdp-grid">
