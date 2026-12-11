@@ -76,7 +76,9 @@ const crumbs = (p) => { const d = dropOf(p.slug); return `<p class="crumbs label
 const buyBlock = (p) => {
   const d = dropOf(p.slug);
   if (p.status === 'available' && p.buyUrl) return `<a class="btn label buy" href="${esc(p.buyUrl)}" data-umami-event="buy-click" data-umami-event-product="${p.slug}">Buy</a>`;
-  const line = p.status === 'sold-out' ? 'Sold out. Get an email if it comes back.' : `Get an email when ${d ? dropLabel(d) : 'it'} opens.`;
+  const line = p.status === 'sold-out' ? 'Sold out. Get an email if it comes back.'
+    : d && d.releaseDate && d.status !== 'live' ? `${dropLabel(d)} opens ${longDate(d.releaseDate)}. Get an email when it does.`
+    : `Get an email when ${d ? dropLabel(d) : 'it'} opens.`;
   return `<div class="notify"><p class="notify-line">${line}</p>${signup(p.slug, { sizes: p.sizes })}</div>`;
 };
 const policyBlock = (p) => (SHOP_INFO.shipping || SHOP_INFO.returns
@@ -286,6 +288,7 @@ export function meta({ view, param, path }) {
     '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: p.currency, url: abs(`/${p.slug}`),
     // not on sale yet reads as OutOfStock; it switches to InStock the day the status is 'available'
     availability: `https://schema.org/${p.status === 'available' ? 'InStock' : p.status === 'sold-out' ? 'SoldOut' : 'OutOfStock'}`,
+    ...(p.status === 'upcoming' && dropOf(p.slug)?.releaseDate ? { availabilityStarts: dropOf(p.slug).releaseDate } : {}),
     ...(SHOP_INFO.returnsAccepted === false ? { hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: SHOP_INFO.shipsTo[0], returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' } } : {}),
   });
   const M = {

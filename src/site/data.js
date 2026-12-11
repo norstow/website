@@ -73,7 +73,7 @@ export const DROPS = [
   {
     number: 1,
     name: null,                // collection name, if it ever gets one
-    releaseDate: null,         // 'YYYY-MM-DD' once decided. Never guess.
+    releaseDate: '2027-01-15', // decided by the owner Dec 11, 2026. 'YYYY-MM-DD'. Never guess.
     status: 'upcoming',
     summary: 'Two pieces. Made in small batches. Assembled in USA.',
     description: null,         // a few lines about the drop, optional
