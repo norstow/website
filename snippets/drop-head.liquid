@@ -1,0 +1,11 @@
+{%- liquid
+  assign n = settings.drop_number | prepend: '00' | slice: -3, 3
+  assign when = ''
+  if settings.drop_live
+    assign when = 'Out now'
+  elsif settings.drop_release_date != blank
+    assign when = settings.drop_release_date | date: '%B %-d, %Y' | prepend: 'Releases '
+  endif
+  assign tag = tag | default: 'h2'
+-%}
+<div class="wall-head"><{{ tag }} class="label" id="drop-{{ n }}">{{ prefix }}Drop {{ n }}</{{ tag }}><p class="small">{% if when != blank %}{{ when }}{% if settings.drop_summary != blank %} · {% endif %}{% endif %}{{ settings.drop_summary }}</p></div>

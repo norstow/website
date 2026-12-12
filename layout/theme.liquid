@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F1E1C">
+{% render 'meta-tags' %}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32.png' | asset_url }}">
+<link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+<link rel="preload" href="{{ 'instrument-sans-latin-wdth-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+{% render 'fonts' %}
+{{ 'norstow.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'norstow.js' | asset_url }}" defer></script>
+{%- if settings.umami_id != blank %}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ settings.umami_id | escape }}" data-domains="{{ settings.umami_domains | escape }}"></script>
+{%- endif %}
+{% render 'config' %}
+{{ content_for_header }}
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+{% section 'header' %}
+<main id="main" tabindex="-1">
+{{ content_for_layout }}
+</main>
+{% section 'footer' %}
+{% render 'offer' %}
+</body>
+</html>

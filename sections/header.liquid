@@ -1,0 +1,37 @@
+{%- liquid
+  assign on_home = false
+  if template.name == 'index'
+    assign on_home = true
+  endif
+  assign shop_url = '/collections/' | append: settings.shop_collection
+  assign current = ''
+  if template.name == 'collection' or template.name == 'list-collections' or template.name == 'product'
+    assign current = 'shop'
+  endif
+  if template.name == 'page'
+    if page.handle == settings.hoodie_page
+      assign current = 'shop'
+    elsif page.handle == settings.about_page
+      assign current = 'about'
+    endif
+  endif
+  assign show_cart = false
+  if settings.drop_live or cart.item_count > 0 or template.name == 'cart'
+    assign show_cart = true
+  endif
+-%}
+{%- comment -%} Wordmark centred, small-caps navigation either side. See-through over the homepage hero until you scroll; solid everywhere else. {%- endcomment -%}
+<header class="top{% unless on_home %} solid{% endunless %}" id="top"{% if on_home %} data-home{% endif %}>
+  <nav class="l label" aria-label="Shop"><a href="{{ shop_url }}"{% if current == 'shop' %} aria-current="{% if template.name == 'collection' %}page{% else %}true{% endif %}"{% endif %}>Shop</a></nav>
+  <a class="brand" href="{{ routes.root_url }}" aria-label="Norstow home"><img src="{{ 'norstow-wordmark-ivory.svg' | asset_url }}" alt="norstow" width="118" height="26"></a>
+  <nav class="r label" aria-label="About">
+    <a href="/pages/{{ settings.about_page }}"{% if current == 'about' %} aria-current="page"{% endif %}>About</a>
+    {%- if show_cart -%}
+    <a class="cart-link" href="{{ routes.cart_url }}"{% if template.name == 'cart' %} aria-current="page"{% endif %}>Cart{% if cart.item_count > 0 %}&nbsp;<span class="cart-count">({{ cart.item_count }})</span>{% endif %}</a>
+    {%- endif -%}
+  </nav>
+</header>
+
+{% schema %}
+{ "name": "Header", "settings": [] }
+{% endschema %}

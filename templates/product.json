@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "notify_form": "tee"
+      },
+      "blocks": {
+        "details": {
+          "type": "list",
+          "settings": {
+            "title": "Fabric and fit",
+            "open": true,
+            "lines": "Heavyweight 6.5 oz ring-spun cotton, 18 singles\nGarment-dyed washed black. Tone varies a little from piece to piece\nRelaxed fit, semi-dropped shoulder\nDouble-needle topstitched ribbed neck, side seams\nCustom printed Norstow interior neck tag with size identification\nAssembled in USA"
+          }
+        },
+        "print": {
+          "type": "text",
+          "settings": {
+            "title": "Print",
+            "text": "White norstow wordmark across the center chest, pressed in-house. Back and sleeves are plain."
+          }
+        },
+        "chart": {
+          "type": "size_chart",
+          "settings": {}
+        },
+        "shipping": {
+          "type": "shipping",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "details",
+        "print",
+        "chart",
+        "shipping"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

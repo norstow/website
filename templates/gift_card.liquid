@@ -1,0 +1,23 @@
+{% layout none %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift card — Norstow</title>
+<meta name="robots" content="noindex">
+{% render 'fonts' %}
+{{ 'norstow.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+<main class="about"><div class="wrap prose-page">
+  <img src="{{ 'norstow-wordmark-ivory.svg' | asset_url }}" alt="norstow" width="150" height="33" style="margin-bottom:40px">
+  <h1 class="display">{{ gift_card.balance | money }}</h1>
+  {%- if gift_card.enabled == false or gift_card.expired %}<p class="lead serif">This gift card can't be used.</p>{% endif %}
+  <p class="label muted" style="margin-top:28px">Code</p>
+  <p class="code display" style="display:inline-block;margin-top:8px">{{ gift_card.code | format_code }}</p>
+  <p style="margin-top:32px"><a class="btn label" href="{{ shop.url }}">Shop Norstow</a></p>
+</div></main>
+</body>
+</html>

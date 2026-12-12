@@ -1,0 +1,1 @@
+{%- assign n = v | plus: 0 -%}{%- assign w = n | floor -%}{%- assign f = n | minus: w -%}{{ w }}{%- if f == 0.25 -%}¼{%- elsif f == 0.5 -%}½{%- elsif f == 0.75 -%}¾{%- elsif f > 0 -%}{{ f | round: 2 | remove_first: '0' }}{%- endif -%}

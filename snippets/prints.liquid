@@ -1,0 +1,19 @@
+{%- comment -%} The products of a drop, staggered on the wall. col: the collection. teaser: show the hoodie silhouette after them. {%- endcomment -%}
+{%- assign sizes_a = '(max-width: 820px) 80vw, 36vw' -%}
+{%- assign sizes_b = '(max-width: 820px) 74vw, 33vw' -%}
+{%- assign i = 0 -%}
+<div class="prints">
+  {%- if col != blank -%}
+    {%- for p in col.products limit: 24 -%}
+      {%- assign m = i | modulo: 2 -%}
+      {%- if m == 0 -%}{%- assign sz = sizes_a -%}{%- else -%}{%- assign sz = sizes_b -%}{%- endif -%}
+      {% render 'card', product: p, sizes: sz, hx: hx %}
+      {%- assign i = i | plus: 1 -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if teaser and settings.hoodie_teaser -%}
+    {%- assign m = i | modulo: 2 -%}
+    {%- if m == 0 -%}{%- assign sz = sizes_a -%}{%- else -%}{%- assign sz = sizes_b -%}{%- endif -%}
+    {% render 'teaser-card', sizes: sz, hx: hx %}
+  {%- endif -%}
+</div>

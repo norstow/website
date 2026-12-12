@@ -1,0 +1,90 @@
+{%- liquid
+  capture drop
+    render 'drop-label'
+  endcapture
+  assign title = page_title | append: ' — Norstow'
+  assign desc = page_description
+  assign base_desc = 'Norstow is an independent clothing label built around anonymity, individuality and understated design. No face. No noise. Say less.'
+  assign og_image = 'og.jpg' | asset_url | prepend: 'https:'
+  assign og_alt = 'The Norstow tee in washed black, lit from behind, beside the words SAY LESS.'
+  assign og_type = 'website'
+  assign noindex = false
+  case template.name
+    when 'index', 'password'
+      assign title = 'NORSTOW — SAY LESS.'
+      assign desc = base_desc
+    when 'collection', 'list-collections'
+      assign title = 'Shop ' | append: drop | append: ' — Norstow'
+      if desc == blank or desc == shop.description
+        assign desc = drop | append: ' from Norstow: the heavyweight tee in washed black, and the hoodie. Not yet.'
+      endif
+    when 'product'
+      capture colorway
+        render 'colorway', product: product
+      endcapture
+      assign title = product.title
+      if colorway != blank
+        assign title = title | append: ', ' | append: colorway
+      endif
+      assign title = title | append: ' — Norstow'
+      assign og_image = 'og-tee.jpg' | asset_url | prepend: 'https:'
+      assign og_alt = 'The Norstow heavyweight tee in washed black, lit from behind'
+      assign og_type = 'product'
+    when 'page'
+      assign ph = page.handle
+      if ph == settings.about_page
+        assign ph = 'about'
+      elsif ph == settings.hoodie_page
+        assign ph = 'hoodie'
+      endif
+      case ph
+        when 'about'
+          assign title = 'About — Norstow'
+          assign desc = 'Norstow exists without a face. The clothing speaks for itself. Say less.'
+        when 'hoodie'
+          assign title = 'Hoodie — Norstow'
+          assign desc = 'The Norstow hoodie. ' | append: drop | append: '. Not yet. Be the first to see it.'
+        when 'confirmed'
+          assign title = "You're in — Norstow"
+          assign desc = 'You are on the Norstow list. First access to new drops and transmissions.'
+          assign noindex = true
+      endcase
+    when '404'
+      assign title = '404 — Remain unknown. Norstow'
+      assign desc = "You're somewhere you weren't meant to be."
+      assign noindex = true
+    when 'cart'
+      assign title = 'Cart — Norstow'
+      assign noindex = true
+    when 'search'
+      assign noindex = true
+  endcase
+  if desc == blank
+    assign desc = base_desc
+  endif
+-%}
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ desc | strip_newlines | escape }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- unless template.name == '404' %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- endunless %}
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Norstow">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ desc | strip_newlines | escape }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title | escape }}">
+<meta name="twitter:description" content="{{ desc | strip_newlines | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+{%- if template.name == 'index' %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":{{ shop.url | append: '/#org' | json }},"name":"Norstow","url":{{ shop.url | append: '/' | json }},"logo":{{ 'icon-512.png' | asset_url | prepend: 'https:' | json }},"sameAs":[{{ settings.instagram_url | json }}]},{"@type":"WebSite","@id":{{ shop.url | append: '/#site' | json }},"name":"Norstow","url":{{ shop.url | append: '/' | json }},"publisher":{"@id":{{ shop.url | append: '/#org' | json }}}}]}</script>
+{%- endif %}

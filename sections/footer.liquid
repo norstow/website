@@ -1,0 +1,28 @@
+{%- assign shop_url = '/collections/' | append: settings.shop_collection -%}
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-list">
+      <p class="foot-head display">{{ section.settings.heading }}</p>
+      <p class="foot-sub">{{ section.settings.sub }}</p>
+      {% render 'signup', kind: 'list', button: 'Get access', uid: 'list' %}
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <div><p class="label muted">Contact</p><a href="mailto:{{ settings.contact_email }}" data-umami-event="email-click">{{ settings.contact_email }}</a><a href="{{ settings.instagram_url }}" rel="me noopener" target="_blank" data-umami-event="instagram-click">Instagram <span class="muted">{{ settings.instagram_handle }}</span></a></div>
+      <div><p class="label muted">Norstow</p><a href="{{ shop_url }}">Shop</a><a href="/pages/{{ settings.about_page }}">About</a><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping</a><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy</a><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms</a>{% if pages['data-sharing-opt-out'] != empty %}<a href="{{ pages['data-sharing-opt-out'].url }}">Your privacy choices</a>{% endif %}</div>
+    </nav>
+  </div>
+  <div class="foot-row">
+    <p class="display foot-tag">Norstow &mdash; No face. No noise.</p>
+    <p class="small muted">&copy; {{ 'now' | date: '%Y' }} Norstow</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "No noise. Just access." },
+    { "type": "text", "id": "sub", "label": "Line under the heading", "default": "First access to new drops and transmissions." }
+  ]
+}
+{% endschema %}

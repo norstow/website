@@ -1,0 +1,20 @@
+{%- comment -%}
+  First-visit offer: join the email list (Kit list form), get the code. Shown once per browser, a few seconds in.
+  The script never shows it on the cart, the confirmation page or the password page.
+{%- endcomment -%}
+{%- if settings.offer_enabled -%}
+<div class="offer" role="dialog" aria-modal="true" aria-labelledby="offer-h" hidden>
+  <div class="offer-panel">
+    <button type="button" class="offer-close label" aria-label="Close">Close</button>
+    <p class="label muted">Norstow · {% render 'drop-label' %}</p>
+    <h2 class="display offer-h" id="offer-h">{{ settings.offer_heading }}</h2>
+    <p class="offer-sub serif">{{ settings.offer_text }}</p>
+    {% render 'signup', kind: 'list', button: settings.offer_button, uid: 'offer' %}
+    <div class="offer-code" hidden>
+      <p class="label muted">Your code</p>
+      <button type="button" class="code display" data-copy="{{ settings.offer_code | escape }}" aria-label="Copy the code {{ settings.offer_code | escape }}">{{ settings.offer_code }}</button>
+      <p class="small">10% off at checkout. One code per order.</p>
+    </div>
+  </div>
+</div>
+{%- endif -%}

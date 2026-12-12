@@ -1,0 +1,14 @@
+{%- comment -%} Real product photographs: a swipeable strip on phones, a stack on desktop. {%- endcomment -%}
+<div class="gallery" role="region" aria-label="{{ product.title | escape }} photos" tabindex="0">
+  {%- for m in product.media -%}
+    {%- if m.media_type == 'image' -%}
+    <figure class="shot">
+      {%- if forloop.first -%}
+        {{ m | image_url: width: 1600 | image_tag: widths: '800, 1600', sizes: '(max-width: 820px) 86vw, 56vw', alt: m.alt, fetchpriority: 'high', loading: 'eager' }}
+      {%- else -%}
+        {{ m | image_url: width: 1600 | image_tag: widths: '800, 1600', sizes: '(max-width: 820px) 86vw, 56vw', alt: m.alt, loading: 'lazy' }}
+      {%- endif -%}
+    </figure>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

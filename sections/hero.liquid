@@ -1,0 +1,32 @@
+{%- comment -%} Hero: the light comes up behind the tee (backlit), once, then "Say less." {%- endcomment -%}
+{%- capture drop -%}{% render 'drop-label' %}{%- endcapture -%}
+{%- assign shop_url = '/collections/' | append: settings.shop_collection -%}
+<section class="lights" aria-label="Norstow">
+  <div class="backlight" aria-hidden="true"></div>
+  <div class="tee">
+    <img class="tglow" src="{{ 'tee-glow-hero.webp' | asset_url }}" width="960" height="992" alt="" aria-hidden="true" decoding="async" draggable="false" oncontextmenu="return false">
+    <img class="tdark" src="{{ 'tee-dark-800.webp' | asset_url }}" width="800" height="852" alt="" aria-hidden="true" decoding="async" draggable="false" oncontextmenu="return false">
+    <a class="tee-link" href="/products/{{ section.settings.product_handle }}" aria-label="View the Heavyweight Tee"><img class="tlit" src="{{ 'tee-hero-1400.webp' | asset_url }}" srcset="{{ 'tee-hero-800.webp' | asset_url }} 800w, {{ 'tee-hero-1400.webp' | asset_url }} 1400w"
+      sizes="(max-width: 820px) 92vw, 52vw" width="1400" height="1491" alt="The Norstow heavyweight tee in washed black, backlit" fetchpriority="high" decoding="async" draggable="false" oncontextmenu="return false"></a>
+  </div>
+  <div class="lights-copy">
+    <p class="label hero-kicker">Norstow clothing · {{ drop }}</p>
+    <h1 class="display say">{{ section.settings.headline }}</h1>
+    <div class="say-row">
+      <p class="say-sub serif">{{ section.settings.sub }}</p>
+      <a class="btn label hero-cta" href="{{ shop_url }}" data-umami-event="hero-shop">Shop {{ drop }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Say less." },
+    { "type": "text", "id": "sub", "label": "Line under the headline", "default": "Nothing to prove. No one to impress." },
+    { "type": "text", "id": "product_handle", "label": "Product the tee links to (handle)", "default": "tee" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

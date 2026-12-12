@@ -1,0 +1,16 @@
+<section class="pdp"><div class="wrap">
+  <div class="wall-head"><h1 class="label">Search</h1><p class="small">{% if search.performed %}{{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }}{% endif %}</p></div>
+  <form action="{{ routes.search_url }}" method="get" class="signup search-form" role="search">
+    <label class="label muted" for="q">Search</label>
+    <div class="signup-row"><input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Tee"><button class="btn label" type="submit">Search</button></div>
+  </form>
+  {%- if search.performed -%}
+    <ul class="search-results">
+      {%- for item in search.results -%}<li><a class="serif" href="{{ item.url }}">{{ item.title }}</a></li>{%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div></section>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

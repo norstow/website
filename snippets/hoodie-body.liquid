@@ -1,0 +1,13 @@
+{%- comment -%} The hoodie, not revealed: its silhouette, lit from behind, and an email form. Nothing of the design is on this page. {%- endcomment -%}
+{%- capture drop -%}{% render 'drop-label' %}{%- endcapture -%}
+{%- assign shop_url = '/collections/' | append: settings.shop_collection -%}
+<section class="pdp"><div class="wrap pdp-grid">
+  <div class="media-one">{% render 'frame', kind: 'hoodie', alt: 'The Norstow hoodie in silhouette, lit from behind. Not revealed yet', sizes: '(max-width: 820px) 74vw, 42vw', eager: true %}</div>
+  <aside class="info">
+    <p class="crumbs label"><a href="{{ shop_url }}">Shop</a> <span class="muted">/ {{ drop }} / Hoodie</span></p>
+    <h1 class="display">Not yet.</h1>
+    <p class="label muted">Hoodie</p>
+    <p class="lead serif">Be the first to see it.</p>
+    {% render 'signup', kind: 'hoodie', button: 'Tell me first', uid: 'hoodie' %}
+  </aside>
+</div></section>

@@ -1,0 +1,6 @@
+{%- comment -%} The hoodie: shown as a silhouette only until it's revealed. It isn't a product yet, so it links to its page. {%- endcomment -%}
+<a class="print" href="/pages/{{ settings.hoodie_page }}">
+  {% render 'frame', kind: 'hoodie', alt: 'The Norstow hoodie in silhouette, lit from behind. Not revealed yet', sizes: sizes %}
+  <span class="spine label" aria-hidden="true">Not yet</span>
+  <div class="print-cap"><{{ hx }} class="serif">Hoodie</{{ hx }}><span class="price"><em>Not yet.</em></span><span class="label muted">Be the first to see it</span></div>
+</a>

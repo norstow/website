@@ -1,0 +1,40 @@
+{%- liquid
+  capture state
+    render 'product-state', product: product
+  endcapture
+  capture colorway
+    render 'colorway', product: product
+  endcapture
+  assign extra = ''
+  case state
+    when 'upcoming'
+      assign extra = 'Notify me'
+    when 'sold-out'
+      assign extra = 'Sold out'
+  endcase
+  if colorway != blank and extra != blank
+    assign sub = colorway | append: ' · ' | append: extra
+  elsif colorway != blank
+    assign sub = colorway
+  else
+    assign sub = extra
+  endif
+  assign kind = 'tee'
+  if product.handle contains 'hoodie'
+    assign kind = 'hoodie'
+  endif
+  assign alt = product.featured_image.alt | default: product.title
+  assign photos = false
+  if settings.use_photos and product.featured_media
+    assign photos = true
+  endif
+-%}
+<a class="print" href="{{ product.url }}">
+  {%- if photos -%}
+    <figure class="shot card-shot">{{ product.featured_media | image_url: width: 1400 | image_tag: widths: '800, 1400', sizes: sizes, alt: alt, loading: 'lazy' }}</figure>
+  {%- else -%}
+    {% render 'frame', kind: kind, alt: alt, sizes: sizes %}
+  {%- endif -%}
+  <span class="spine label" aria-hidden="true">{{ colorway | default: product.title }}</span>
+  <div class="print-cap"><{{ hx }} class="serif">{{ product.title }}</{{ hx }}><span class="price">{{ product.price | money_without_trailing_zeros }}</span><span class="label muted">{{ sub }}</span></div>
+</a>

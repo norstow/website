@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "hoodie-teaser",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

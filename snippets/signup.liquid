@@ -1,0 +1,28 @@
+{%- comment -%}
+  Email signup (Kit). One form per product plus the general list, so Kit shows where each signup came from.
+  kind: 'list' | 'tee' | 'hoodie'. sizes: optional list of sizes. Without JavaScript the form still posts straight to Kit.
+{%- endcomment -%}
+{%- liquid
+  case kind
+    when 'tee'
+      assign fid = settings.kit_tee_form
+    when 'hoodie'
+      assign fid = settings.kit_hoodie_form
+    else
+      assign fid = settings.kit_list_form
+  endcase
+  assign uid = uid | default: kind
+  assign button = button | default: 'Notify me'
+  assign privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
+-%}
+<form class="signup" data-kind="{{ kind }}" action="https://app.kit.com/forms/{{ fid }}/subscriptions" method="post" novalidate>
+  {%- if sizes != blank %}
+  <fieldset class="sizes"><legend class="label muted">Size <span class="opt">optional</span></legend><div class="size-row" role="radiogroup" aria-label="Size">
+    {%- for sz in sizes -%}<button type="button" class="size" role="radio" aria-checked="false" data-size="{{ sz | escape }}">{{ sz }}</button>{%- endfor -%}
+  </div></fieldset>
+  {%- endif %}
+  <label class="label muted" for="email-{{ uid }}">Email</label>
+  <div class="signup-row"><input id="email-{{ uid }}" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"><button class="btn label" type="submit">{{ button }}</button></div>
+  <p class="signup-note">Only emails about Norstow. Unsubscribe anytime. <a href="{{ privacy }}">Privacy</a></p>
+  <p class="signup-status serif" role="status" aria-live="polite"></p>
+</form>

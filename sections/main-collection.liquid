@@ -1,0 +1,11 @@
+{%- assign teaser = false -%}
+{%- if collection.handle == settings.shop_collection or collection.handle == 'all' -%}{%- assign teaser = true -%}{%- endif -%}
+<section class="pdp"><div class="wrap">
+  {% render 'drop-head', tag: 'h1', prefix: 'Shop · ' %}
+  {%- if collection.description != blank %}<div class="drop-desc serif">{{ collection.description }}</div>{% endif %}
+  {% render 'prints', col: collection, hx: 'h2', teaser: teaser %}
+</div></section>
+
+{% schema %}
+{ "name": "Shop", "settings": [] }
+{% endschema %}

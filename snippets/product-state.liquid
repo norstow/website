@@ -1,0 +1,6 @@
+{%- comment -%}
+  upcoming: the drop isn't live yet (theme setting), the page collects emails
+  available: the drop is live and the product has stock
+  sold-out: the drop is live and nothing is left
+{%- endcomment -%}
+{%- if settings.drop_live -%}{%- if product.available -%}available{%- else -%}sold-out{%- endif -%}{%- else -%}upcoming{%- endif -%}

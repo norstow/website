@@ -1,0 +1,50 @@
+{%- capture drop -%}{% render 'drop-label' %}{%- endcapture -%}
+{%- assign shop_url = '/collections/' | append: settings.shop_collection -%}
+<section class="pdp cart-page"><div class="wrap">
+  <div class="wall-head"><h1 class="label">Cart</h1><p class="small">{{ cart.item_count }} {{ cart.item_count | pluralize: 'piece', 'pieces' }}</p></div>
+  {%- if cart.item_count == 0 -%}
+    <p class="lead serif">Nothing here yet.</p>
+    <p style="margin-top:28px"><a class="btn label" href="{{ shop_url }}">Shop {{ drop }}</a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form" novalidate>
+      <ul class="lines">
+        {%- for item in cart.items -%}
+        {%- capture colorway -%}{% render 'colorway', product: item.product %}{%- endcapture -%}
+        <li class="line">
+          <a class="line-img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+            {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+          </a>
+          <div class="line-info">
+            <a class="line-title serif" href="{{ item.url }}">{{ item.product.title }}</a>
+            <p class="label muted">{% if colorway != blank %}{{ colorway }} · {% endif %}{% unless item.product.has_only_default_variant %}{{ item.variant.title }}{% endunless %}</p>
+            {%- for d in item.line_level_discount_allocations -%}<p class="small">{{ d.discount_application.title }} (−{{ d.amount | money }})</p>{%- endfor -%}
+            <div class="line-actions">
+              <div class="qty"><button type="button" data-step="-1" aria-label="One fewer">−</button><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="Quantity, {{ item.product.title | escape }} {{ item.variant.title | escape }}"><button type="button" data-step="1" aria-label="One more">+</button></div>
+              <a class="line-remove" href="{{ item.url_to_remove }}">Remove</a>
+            </div>
+          </div>
+          <span class="price">{{ item.final_line_price | money }}</span>
+        </li>
+        {%- endfor -%}
+      </ul>
+      <div class="cart-foot">
+        {%- for d in cart.cart_level_discount_applications -%}<p class="small">{{ d.title }}: −{{ d.total_allocated_amount | money }}</p>{%- endfor -%}
+        <p class="cart-sub"><span class="label muted">Subtotal</span> {{ cart.total_price | money }}</p>
+        <p class="small cart-notes">{{ section.settings.note }}</p>
+        <div class="cart-actions">
+          <button type="submit" name="update" class="btn ghost label cart-update">Update</button>
+          <button type="submit" name="checkout" class="btn label" data-umami-event="checkout">Checkout</button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "textarea", "id": "note", "label": "Note above checkout", "default": "Shipping is calculated at checkout. Free US shipping over $75. One code per order: a discount code or a credit code, not both." }
+  ]
+}
+{% endschema %}

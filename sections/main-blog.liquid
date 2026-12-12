@@ -1,0 +1,14 @@
+<section class="tx-index"><div class="wrap">
+  <div class="wall-head"><h1 class="label">{{ blog.title }}</h1><p class="small">{{ blog.articles_count }} on record</p></div>
+  <ol class="tx-list" reversed>
+    {%- for a in blog.articles -%}
+    <li><a class="tx-card" href="{{ a.url }}">
+      {%- if a.image %}<span class="tx-cover">{{ a.image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}</span>{% endif %}
+      <span class="tx-title display">{{ a.title }}</span><time class="small muted" datetime="{{ a.published_at | date: '%Y-%m-%d' }}">{{ a.published_at | date: '%B %-d, %Y' }}</time></a></li>
+    {%- endfor -%}
+  </ol>
+</div></section>
+
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

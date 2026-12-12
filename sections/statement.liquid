@@ -1,0 +1,20 @@
+<section class="statement" aria-label="About Norstow">
+  <div class="wrap statement-grid">
+    <img class="statement-mark" src="{{ 'n-concrete-mark-240.webp' | asset_url }}" srcset="{{ 'n-concrete-mark-120.webp' | asset_url }} 120w, {{ 'n-concrete-mark-240.webp' | asset_url }} 240w" sizes="76px" width="240" height="268" alt="" loading="lazy" decoding="async">
+    <div>
+      <p class="statement-text serif">{{ section.settings.text }}</p>
+      <p class="statement-tag display">{{ section.settings.tag }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Statement", "default": "Norstow exists without a face. Built around the idea that clothing can communicate more than the person wearing it." },
+    { "type": "text", "id": "tag", "label": "Line under it", "default": "No personalities. No explanations." }
+  ],
+  "presets": [{ "name": "Statement" }]
+}
+{% endschema %}

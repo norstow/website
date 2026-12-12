@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "drop": {
+      "type": "drop-wall",
+      "settings": {}
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "drop",
+    "statement"
+  ]
+}

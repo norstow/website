@@ -1,0 +1,18 @@
+{%- comment -%} About, Hoodie and Confirmed get their own layouts by address, whatever template the page is set to. {%- endcomment -%}
+{%- case page.handle -%}
+  {%- when settings.about_page -%}
+    {% render 'about-body' %}
+  {%- when settings.hoodie_page -%}
+    {% render 'hoodie-body' %}
+  {%- when 'confirmed' -%}
+    {% render 'confirmed-body' %}
+  {%- else -%}
+<section class="about"><div class="wrap prose-page">
+  <h1 class="display">{{ page.title }}</h1>
+  <div class="prose">{{ page.content }}</div>
+</div></section>
+{%- endcase -%}
+
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}

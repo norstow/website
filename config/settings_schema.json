@@ -1,0 +1,63 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Norstow",
+    "theme_version": "1.0.0",
+    "theme_author": "Norstow",
+    "theme_documentation_url": "https://norstow.com",
+    "theme_support_url": "https://norstow.com"
+  },
+  {
+    "name": "Drop",
+    "settings": [
+      { "type": "paragraph", "content": "Launch day: add stock to the product, then tick 'The drop is live'. Until it's ticked, product pages collect emails instead of selling." },
+      { "type": "checkbox", "id": "drop_live", "label": "The drop is live", "default": false },
+      { "type": "number", "id": "drop_number", "label": "Drop number", "default": 1 },
+      { "type": "text", "id": "drop_release_date", "label": "Release date (YYYY-MM-DD)", "default": "2027-01-15", "info": "Leave empty if it isn't decided." },
+      { "type": "text", "id": "drop_summary", "label": "Summary line", "default": "Two pieces. Made in small batches. Assembled in USA." },
+      { "type": "text", "id": "shop_collection", "label": "Collection the Shop link opens (handle)", "default": "drop-001" },
+      { "type": "checkbox", "id": "hoodie_teaser", "label": "Show the hoodie silhouette after the products", "default": true },
+      { "type": "text", "id": "hoodie_page", "label": "Hoodie page (handle)", "default": "hoodie" },
+      { "type": "text", "id": "about_page", "label": "About page (handle)", "default": "about" },
+      { "type": "checkbox", "id": "use_photos", "label": "Show product photographs instead of the studio renders", "default": false, "info": "Only once real photographs are uploaded to the product." }
+    ]
+  },
+  {
+    "name": "Email offer",
+    "settings": [
+      { "type": "checkbox", "id": "offer_enabled", "label": "Show the 10% offer to first-time visitors", "default": true },
+      { "type": "text", "id": "offer_code", "label": "Discount code", "default": "WELCOME10" },
+      { "type": "range", "id": "offer_delay", "label": "Seconds before it appears", "min": 0, "max": 20, "step": 1, "unit": "s", "default": 4 },
+      { "type": "text", "id": "offer_heading", "label": "Heading", "default": "10% off." },
+      { "type": "textarea", "id": "offer_text", "label": "Text", "default": "Join the list. First access to new drops, and 10% off your order." },
+      { "type": "text", "id": "offer_button", "label": "Button", "default": "Get 10% off" }
+    ]
+  },
+  {
+    "name": "Email forms (Kit)",
+    "settings": [
+      { "type": "text", "id": "kit_list_form", "label": "Newsletter form ID", "default": "10294857" },
+      { "type": "text", "id": "kit_tee_form", "label": "Tee restock form ID", "default": "10293345" },
+      { "type": "text", "id": "kit_hoodie_form", "label": "Hoodie launch form ID", "default": "10293352" }
+    ]
+  },
+  {
+    "name": "Shipping and returns",
+    "settings": [
+      { "type": "textarea", "id": "info_shipping", "label": "Shipping", "default": "Ships within the US, all 50 states. Free shipping on orders over $75. Under $75, shipping is calculated at checkout. Shipping time is stated on each product page." },
+      { "type": "textarea", "id": "info_returns", "label": "Returns", "default": "No returns. Check the size chart before you order." },
+      { "type": "textarea", "id": "info_damaged", "label": "Damaged or stolen", "default": "Damaged or stolen in transit? Orders ship with the carrier’s standard USPS or UPS insurance. File a claim with the carrier." },
+      { "type": "text", "id": "info_missing", "label": "Missing items (followed by the contact email)", "default": "Something missing from your order? Email" }
+    ]
+  },
+  {
+    "name": "Contact and analytics",
+    "settings": [
+      { "type": "text", "id": "contact_email", "label": "Contact email", "default": "contact@norstow.com" },
+      { "type": "text", "id": "instagram_url", "label": "Instagram link", "default": "https://www.instagram.com/wearnorstow/" },
+      { "type": "text", "id": "instagram_handle", "label": "Instagram handle", "default": "@wearnorstow" },
+      { "type": "text", "id": "umami_id", "label": "Umami website ID", "default": "82e580af-fd0d-40fa-8bcd-09f23781c871", "info": "Empty turns analytics off." },
+      { "type": "text", "id": "umami_domains", "label": "Count visits only on", "default": "norstow.com" }
+    ]
+  }
+]

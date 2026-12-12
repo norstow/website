@@ -1,0 +1,2 @@
+{%- comment -%} The colorway comes from a product tag like "colorway:Washed Black". {%- endcomment -%}
+{%- for t in product.tags -%}{%- assign tl = t | downcase -%}{%- if tl contains 'colorway:' -%}{{ t | split: ':' | last | strip }}{%- break -%}{%- endif -%}{%- endfor -%}

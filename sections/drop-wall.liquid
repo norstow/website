@@ -1,0 +1,15 @@
+{%- comment -%} The current drop's products on the wall, over a giant outlined "Drop 001". {%- endcomment -%}
+{%- capture drop -%}{% render 'drop-label' %}{%- endcapture -%}
+{%- assign n = settings.drop_number | prepend: '00' | slice: -3, 3 -%}
+{%- assign col = collections[settings.shop_collection] -%}
+<section class="wall" aria-labelledby="drop-{{ n }}">
+  <div class="wall-ghost display" aria-hidden="true">{{ drop }}</div>
+  <div class="wrap">
+    {% render 'drop-head', tag: 'h2', prefix: '' %}
+    {% render 'prints', col: col, hx: 'h3', teaser: true %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Drop wall", "settings": [], "presets": [{ "name": "Drop wall" }] }
+{% endschema %}

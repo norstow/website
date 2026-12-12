@@ -1,0 +1,142 @@
+{%- liquid
+  capture state
+    render 'product-state', product: product
+  endcapture
+  capture colorway
+    render 'colorway', product: product
+  endcapture
+  capture drop
+    render 'drop-label'
+  endcapture
+  assign size_values = blank
+  for opt in product.options_with_values
+    if opt.name == 'Size'
+      assign size_values = opt.values
+    endif
+  endfor
+  assign kind = 'tee'
+  if product.handle contains 'hoodie'
+    assign kind = 'hoodie'
+  endif
+  assign alt = product.featured_image.alt | default: product.title
+  assign photos = false
+  if settings.use_photos and product.media.size > 0
+    assign photos = true
+  endif
+  assign shop_url = '/collections/' | append: settings.shop_collection
+-%}
+<section class="pdp"><div class="wrap pdp-grid">
+  <div class="media-one{% if photos %} has-gallery{% endif %}">
+    {%- if photos -%}
+      {% render 'gallery', product: product %}
+    {%- else -%}
+      {% render 'frame', kind: kind, alt: alt, sizes: '(max-width: 820px) 80vw, 46vw', eager: true %}
+    {%- endif -%}
+  </div>
+  <aside class="info">
+    <p class="crumbs label"><a href="{{ shop_url }}">Shop</a> <span class="muted">/ {{ drop }} / {{ product.title }}</span></p>
+    <h1 class="serif">{{ product.title }}</h1>
+    {%- if colorway != blank %}<p class="label muted">{{ colorway }}</p>{% endif %}
+    <div class="meta"><span class="price">{{ product.price | money_without_trailing_zeros }}</span></div>
+    <div class="desc">{{ product.description }}</div>
+
+    {%- if state == 'available' -%}
+      {%- form 'product', product, class: 'buy-form', novalidate: 'novalidate' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button class="btn label buy" type="submit">Add to cart</button>
+        {%- else -%}
+          <fieldset class="sizes"><legend class="label muted">Size</legend><div class="size-row" role="radiogroup" aria-label="Size">
+            {%- for v in product.variants -%}
+              <button type="button" class="size" role="radio" aria-checked="false" data-variant="{{ v.id }}"{% unless v.available %} disabled aria-label="{{ v.title | escape }}, sold out"{% endunless %}>{{ v.title }}</button>
+            {%- endfor -%}
+          </div></fieldset>
+          <input type="hidden" name="id" value="">
+          <button class="btn label buy" type="submit" disabled>Choose a size</button>
+        {%- endif -%}
+        <p class="small buy-note">{{ section.settings.buy_note }}</p>
+      {%- endform -%}
+    {%- else -%}
+      <div class="notify">
+        <p class="notify-line">
+          {%- if state == 'sold-out' -%}Sold out. Get an email if it comes back.
+          {%- elsif settings.drop_release_date != blank -%}{{ drop }} opens {{ settings.drop_release_date | date: '%B %-d, %Y' }}. Get an email when it does.
+          {%- else -%}Get an email when {{ drop }} opens.{%- endif -%}
+        </p>
+        {% render 'signup', kind: section.settings.notify_form, sizes: size_values, uid: 'product' %}
+      </div>
+    {%- endif -%}
+
+    <div>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'list' -%}
+            {%- assign lines = block.settings.lines | newline_to_br | split: '<br />' -%}
+            <details{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}><summary class="label">{{ block.settings.title }}</summary><ul>
+              {%- for l in lines -%}{%- assign t = l | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+            </ul></details>
+          {%- when 'text' -%}
+            <details{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}><summary class="label">{{ block.settings.title }}</summary><p>{{ block.settings.text }}</p></details>
+          {%- when 'size_chart' -%}
+            {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+            <details {{ block.shopify_attributes }}><summary class="label">{{ block.settings.title }}</summary>
+              <div class="units" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">cm</button></div>
+              <div class="chart-box"><table class="chart"><thead><tr><th scope="col">Size</th><th scope="col">Body length</th><th scope="col">Chest, flat</th></tr></thead><tbody>
+                {%- for r in rows -%}
+                  {%- assign c = r | strip | split: ' ' -%}
+                  {%- if c.size >= 3 -%}
+                  <tr><th scope="row">{{ c[0] }}</th><td data-in="{{ c[1] }}">{% render 'frac', v: c[1] %} in</td><td data-in="{{ c[2] }}">{% render 'frac', v: c[2] %} in</td></tr>
+                  {%- endif -%}
+                {%- endfor -%}
+              </tbody></table></div>
+              {%- if block.settings.model != blank %}<p class="fit-model">{{ block.settings.model }}</p>{% endif %}
+              <p class="small">{{ block.settings.note }}</p>
+            </details>
+          {%- when 'shipping' -%}
+            <details {{ block.shopify_attributes }}><summary class="label">{{ block.settings.title }}</summary>
+              {%- if block.settings.shipping_time != blank %}<p><strong>{{ block.settings.shipping_time }}</strong></p>{% endif %}
+              {%- if settings.info_shipping != blank %}<p>{{ settings.info_shipping }}</p>{% endif %}
+              {%- if settings.info_returns != blank %}<p>{{ settings.info_returns }}</p>{% endif %}
+              {%- if settings.info_damaged != blank %}<p>{{ settings.info_damaged }}</p>{% endif %}
+              {%- if settings.info_missing != blank %}<p>{{ settings.info_missing }} <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>.</p>{% endif %}
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </aside>
+</div></section>
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Norstow","item":{{ shop.url | append: '/' | json }}},{"@type":"ListItem","position":2,"name":"Shop","item":{{ shop.url | append: shop_url | json }}},{"@type":"ListItem","position":3,"name":{{ product.title | json }},"item":{{ shop.url | append: product.url | json }}}]}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "select", "id": "notify_form", "label": "Email form before release or when sold out", "default": "tee", "options": [ { "value": "tee", "label": "Tee restock" }, { "value": "hoodie", "label": "Hoodie launch" }, { "value": "list", "label": "Newsletter" } ] },
+    { "type": "text", "id": "buy_note", "label": "Line under Add to cart", "default": "Free US shipping over $75. No returns: check the size chart." }
+  ],
+  "blocks": [
+    { "type": "list", "name": "List", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Fabric and fit" },
+      { "type": "textarea", "id": "lines", "label": "One item per line" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] },
+    { "type": "text", "name": "Text", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Print" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] },
+    { "type": "size_chart", "name": "Size chart", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Size chart" },
+      { "type": "textarea", "id": "rows", "label": "Rows: size, body length, chest (inches), one size per line", "default": "XS 26.75 18.75\nS 27.75 19.75\nM 28.75 20.75\nL 29.75 22.75\nXL 30.75 24.75\n2XL 31.75 26.75" },
+      { "type": "text", "id": "model", "label": "Fit model line (real numbers only)" },
+      { "type": "textarea", "id": "note", "label": "How it's measured", "default": "Garment measurements, laid flat. Body length: from the high point of the shoulder to the hem, at the back. Chest: straight across, 1 inch below the armholes." }
+    ] },
+    { "type": "shipping", "name": "Shipping and returns", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Shipping and returns" },
+      { "type": "text", "id": "shipping_time", "label": "Shipping time (only once decided)" }
+    ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- comment -%} Where Kit sends people after they confirm their email (norstow.com/confirmed redirects here). {%- endcomment -%}
+{%- capture drop -%}{% render 'drop-label' %}{%- endcapture -%}
+{%- assign shop_url = '/collections/' | append: settings.shop_collection -%}
+<section class="about"><div class="wrap prose-page">
+  <h1 class="display">You're in.</h1>
+  <p class="lead serif">First access to new drops and transmissions. We'll write when there's something to say.</p>
+  {%- if settings.offer_enabled and settings.offer_code != blank %}
+  <div class="offer-code confirmed-code">
+    <p class="label muted">Your code</p>
+    <button type="button" class="code display" data-copy="{{ settings.offer_code | escape }}" aria-label="Copy the code {{ settings.offer_code | escape }}">{{ settings.offer_code }}</button>
+    <p class="small">10% off at checkout. One code per order.</p>
+  </div>
+  {%- endif %}
+  <p style="margin-top:28px"><a class="btn ghost label" href="{{ shop_url }}">Shop {{ drop }}</a></p>
+</div></section>

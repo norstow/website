@@ -1,0 +1,9 @@
+{%- assign col = collections[settings.shop_collection] -%}
+<section class="pdp"><div class="wrap">
+  {% render 'drop-head', tag: 'h1', prefix: 'Shop · ' %}
+  {% render 'prints', col: col, hx: 'h2', teaser: true %}
+</div></section>
+
+{% schema %}
+{ "name": "All collections", "settings": [] }
+{% endschema %}

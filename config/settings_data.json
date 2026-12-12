@@ -1,0 +1,27 @@
+{
+  "current": {
+    "drop_live": false,
+    "drop_number": 1,
+    "drop_release_date": "2027-01-15",
+    "drop_summary": "Two pieces. Made in small batches. Assembled in USA.",
+    "shop_collection": "drop-001",
+    "hoodie_teaser": true,
+    "hoodie_page": "hoodie",
+    "about_page": "about",
+    "use_photos": false,
+    "offer_enabled": true,
+    "offer_code": "WELCOME10",
+    "offer_delay": 4,
+    "offer_heading": "10% off.",
+    "offer_text": "Join the list. First access to new drops, and 10% off your order.",
+    "offer_button": "Get 10% off",
+    "kit_list_form": "10294857",
+    "kit_tee_form": "10293345",
+    "kit_hoodie_form": "10293352",
+    "contact_email": "contact@norstow.com",
+    "instagram_url": "https://www.instagram.com/wearnorstow/",
+    "instagram_handle": "@wearnorstow",
+    "umami_id": "82e580af-fd0d-40fa-8bcd-09f23781c871",
+    "umami_domains": "norstow.com"
+  }
+}

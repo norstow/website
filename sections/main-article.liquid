@@ -1,0 +1,9 @@
+<article class="tx"><div class="wrap">
+  <p class="crumbs label"><a href="{{ blog.url }}">{{ blog.title }}</a></p>
+  <header class="tx-head"><h1 class="display">{{ article.title }}</h1><time class="small muted" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%B %-d, %Y' }}</time></header>
+  <div class="prose tx-text">{{ article.content }}</div>
+</div></article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

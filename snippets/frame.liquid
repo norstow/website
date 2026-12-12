@@ -1,0 +1,28 @@
+{%- comment -%}
+  The backlit studio image, baked into stills so phones never draw it with live blur.
+  The hoodie image is its outline only: nothing of the design is in it.
+  kind: 'tee' | 'hoodie'. alt, sizes, eager.
+{%- endcomment -%}
+{%- liquid
+  if kind == 'hoodie'
+    assign img = 'hoodie-shadow'
+    assign w = 1400
+    assign h = 1623
+    assign glow = 'hoodie-glow.webp'
+    assign gw = 700
+    assign gh = 757
+  else
+    assign img = 'tee-lit'
+    assign w = 1400
+    assign h = 1491
+    assign glow = 'tee-glow.webp'
+    assign gw = 700
+    assign gh = 723
+  endif
+  assign big = img | append: '-1400.webp'
+  assign small = img | append: '-800.webp'
+-%}
+<div class="frame frame-{{ kind }}"><div class="frame-glow" aria-hidden="true"></div><div class="frame-item">
+  <img class="fglow" src="{{ glow | asset_url }}" width="{{ gw }}" height="{{ gh }}" alt="" aria-hidden="true" decoding="async" draggable="false" oncontextmenu="return false">
+  <img class="garment" src="{{ big | asset_url }}" srcset="{{ small | asset_url }} 800w, {{ big | asset_url }} 1400w" sizes="{{ sizes }}" width="{{ w }}" height="{{ h }}" alt="{{ alt | escape }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" draggable="false" oncontextmenu="return false">
+</div></div>
